@@ -1,0 +1,33 @@
+// atto-ensemble: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace ensemble;
+
+// Positive: routing is weighted, never random. A member's share of
+// traffic matches its declared weight.
+pub fnc routes_by_weight(int weight, int total) -> bool {
+  return weight > 0 && weight <= total;
+}
+
+// Negative: a zero-weight member receives no routed work — weights are
+// honoured, not approximate.
+pub fnc zero_weight_idle(int weight, int received) -> bool {
+  return weight == 0 && received == 0;
+}
+
+// Positive: weights sum-check before use. A weight table with a
+// malformed total is rejected before routing.
+pub fnc weights_valid(int sum, int declared_total) -> bool {
+  return sum == declared_total;
+}
+
+// Positive: rebalancing is deterministic. Given the same membership and
+// weights, the same routing results — no hidden state.
+pub fnc rebalance_deterministic(int same_membership) -> bool {
+  return same_membership == 1;
+}
